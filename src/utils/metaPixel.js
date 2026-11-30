@@ -47,6 +47,10 @@ export async function trackMetaEvent(eventName, userData = {}, customData = {}, 
 }
 
 export function trackMetaLead(userData = {}, customData = {}) {
+  const { value: customValue, ...restCustomData } = customData;
+  // Meta requires value to be a numeric value greater than 0
+  const leadValue = (customValue && Number(customValue) > 0) ? Number(customValue) : 1;
+
   return trackMetaEvent(
     'Lead',
     userData,
@@ -54,8 +58,8 @@ export function trackMetaLead(userData = {}, customData = {}) {
       content_name: 'Founder Clarity Intensive Application',
       content_category: 'Executive Coaching',
       currency: 'INR',
-      value: 0,
-      ...customData
+      value: leadValue,
+      ...restCustomData
     },
     generateEventId('lead')
   );

@@ -89,6 +89,13 @@ export default async function handler(req, res) {
     const hashedLn = hash(ln);
     if (hashedLn) payloadUserData.ln = [hashedLn];
 
+    // Ensure customData value is a valid number > 0 if provided (Meta requirement)
+    const sanitizedCustomData = { ...customData };
+    if (sanitizedCustomData.value !== undefined) {
+      const numVal = Number(sanitizedCustomData.value);
+      sanitizedCustomData.value = (!isNaN(numVal) && numVal > 0) ? numVal : 1;
+    }
+
     const eventPayload = {
       data: [
         {
@@ -98,7 +105,7 @@ export default async function handler(req, res) {
           event_source_url: eventSourceUrl || req.headers.referer || undefined,
           action_source: 'website',
           user_data: payloadUserData,
-          custom_data: Object.keys(customData).length > 0 ? customData : undefined
+          custom_data: Object.keys(sanitizedCustomData).length > 0 ? sanitizedCustomData : undefined
         }
       ]
     };
