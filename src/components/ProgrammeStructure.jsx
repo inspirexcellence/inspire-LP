@@ -181,7 +181,7 @@ export default function ProgrammeStructure() {
               </svg>
             </a>
             <p className="text-xs sm:text-sm font-semibold text-[#D4A017] tracking-wide">
-              Programme Investment: ₹50K + GST
+              Programme Investment: ₹50,000 + GST
             </p>
           </div>
         </div>

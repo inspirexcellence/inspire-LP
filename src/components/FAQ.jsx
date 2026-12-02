@@ -224,7 +224,7 @@ export default function FAQ({ onApplyClick }) {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white border-2 border-[#B8860B] text-[#1A1F36] font-semibold rounded-full text-sm hover:bg-[#F5EDD8] transition-all duration-300 tracking-wide"
             >
               <span>Pay Now to Join the Program</span>
-              <span className="text-xs font-bold text-[#B8860B]">(₹50K + GST)</span>
+              <span className="text-xs font-bold text-[#B8860B]">(₹50,000 + GST)</span>
             </a>
           </div>
         </div>

@@ -150,7 +150,7 @@ export default function ApplyForm() {
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#1A1F36] hover:bg-[#2D3142] text-white font-bold rounded-full text-sm shadow-md hover:shadow-lg transition-all"
                     >
                       <span>Pay Now to Join the Program</span>
-                      <span className="text-xs text-[#D4A017]">(₹50K + GST)</span>
+                      <span className="text-xs text-[#D4A017]">(₹50,000 + GST)</span>
                     </a>
                   </div>
                 </div>
