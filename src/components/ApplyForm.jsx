@@ -129,19 +129,30 @@ export default function ApplyForm() {
                   </span>
                 </div>
 
-                <div className="text-center py-8">
+                <div className="text-center py-8 space-y-4">
                   <p className="text-sm text-[#4A4E69] mb-6 font-medium">
                     Click below to open Prerona's live executive booking calendar and secure your slot before the January intake closes:
                   </p>
-                  <a
-                    href="https://calendly.com" 
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-8 py-4 bg-[#B8860B] hover:bg-[#9a7009] text-white font-bold rounded-full text-sm shadow-lg hover:shadow-xl transition-all uppercase tracking-wider"
-                  >
-                    <span>Schedule Your 1:1 Session Now</span>
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                  </a>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a
+                      href="https://calendly.com" 
+                      target="_blank" 
+                      rel="noreferrer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#B8860B] hover:bg-[#9a7009] text-white font-bold rounded-full text-sm shadow-lg hover:shadow-xl transition-all uppercase tracking-wider"
+                    >
+                      <span>Schedule Your 1:1 Session Now</span>
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                    </a>
+                    <a
+                      href="https://rzp.io/rzp/H8Yzjn4I"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#1A1F36] hover:bg-[#2D3142] text-white font-bold rounded-full text-sm shadow-md hover:shadow-lg transition-all"
+                    >
+                      <span>Pay Now to Join the Program</span>
+                      <span className="text-xs text-[#D4A017]">(₹50K + GST)</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 

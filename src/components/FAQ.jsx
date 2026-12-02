@@ -207,15 +207,26 @@ export default function FAQ({ onApplyClick }) {
           <p className="text-[#6B6B6B] text-sm mb-5">
             The best way to find out if this is right for you is through a conversation.
           </p>
-          <a
-            href="#apply" onClick={(e) => { e.preventDefault(); onApplyClick(); }}
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#B8860B] text-white font-semibold rounded-full text-sm hover:bg-[#9a7009] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 tracking-wide"
-          >
-            Apply For The Intensive
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <a
+              href="#apply" onClick={(e) => { e.preventDefault(); onApplyClick(); }}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#B8860B] text-white font-semibold rounded-full text-sm hover:bg-[#9a7009] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 tracking-wide"
+            >
+              Apply For The Intensive
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a
+              href="https://rzp.io/rzp/H8Yzjn4I"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white border-2 border-[#B8860B] text-[#1A1F36] font-semibold rounded-full text-sm hover:bg-[#F5EDD8] transition-all duration-300 tracking-wide"
+            >
+              <span>Pay Now to Join the Program</span>
+              <span className="text-xs font-bold text-[#B8860B]">(₹50K + GST)</span>
+            </a>
+          </div>
         </div>
 
       </div>

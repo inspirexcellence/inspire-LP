@@ -167,6 +167,23 @@ export default function ProgrammeStructure() {
             exact decision patterns, unconscious blocks, and internal wiring that are recreating the
             same ceiling no matter what external changes you make.
           </p>
+
+          <div className="mt-8 pt-6 border-t border-white/10 flex flex-col items-center gap-3">
+            <a
+              href="https://rzp.io/rzp/H8Yzjn4I"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-8 py-4 bg-[#B8860B] hover:bg-[#9a7009] text-white font-bold rounded-full text-sm sm:text-base transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 tracking-wide"
+            >
+              <span>Pay Now to Join the Program</span>
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <p className="text-xs sm:text-sm font-semibold text-[#D4A017] tracking-wide">
+              Programme Investment: ₹50K + GST
+            </p>
+          </div>
         </div>
       </div>
     </section>
