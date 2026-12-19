@@ -9,11 +9,13 @@ export default function ApplyForm() {
     Phone: '',
     Email: '',
     BusinessRole: '',
-    AnnualRevenue: '₹1 Crore – ₹5 Crores',
-    Challenge: 'Bottleneck in every strategic decision',
-    InvestmentReadiness: '₹1L – ₹3L',
+    TeamSize: '',
+    AnnualRevenue: '',
+    Challenge: '',
+    InvestmentReadiness: '',
     WhyNow: ''
   })
+  const [formError, setFormError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [isQualified, setIsQualified] = useState(true)
@@ -45,6 +47,13 @@ export default function ApplyForm() {
 
   const onSubmitForm = async (e) => {
     e.preventDefault()
+    setFormError('')
+
+    if (!formData.InvestmentReadiness) {
+      setFormError('Please select your Investment Readiness bracket before submitting.')
+      return
+    }
+
     setIsSubmitting(true)
 
     // Conditional Logic check (Row 7)
@@ -322,22 +331,49 @@ export default function ApplyForm() {
 
             <div className="space-y-6">
               
+              {/* Team Size */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#4A4E69] mb-2">
+                  Team Size *
+                </label>
+                <select 
+                  required
+                  name="TeamSize"
+                  value={formData.TeamSize}
+                  onChange={handleChange}
+                  className={`w-full px-4 py-3 rounded-xl border border-[#E8DDD0] focus:border-[#B8860B] outline-none transition-all text-sm font-medium bg-white ${
+                    !formData.TeamSize ? 'text-gray-400' : 'text-[#1A1F36]'
+                  }`}
+                >
+                  <option value="" disabled>Select your team size</option>
+                  <option value="Less than 10" className="text-[#1A1F36]">Less than 10</option>
+                  <option value="20-30" className="text-[#1A1F36]">20-30</option>
+                  <option value="30-50" className="text-[#1A1F36]">30-50</option>
+                  <option value="50-100" className="text-[#1A1F36]">50-100</option>
+                  <option value="100+" className="text-[#1A1F36]">100+</option>
+                </select>
+              </div>
+
               {/* Annual Revenue Bracket */}
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#4A4E69] mb-2">
                   Annual Revenue Bracket *
                 </label>
                 <select 
+                  required
                   name="AnnualRevenue"
                   value={formData.AnnualRevenue}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD0] focus:border-[#B8860B] outline-none transition-all text-sm font-medium bg-white"
+                  className={`w-full px-4 py-3 rounded-xl border border-[#E8DDD0] focus:border-[#B8860B] outline-none transition-all text-sm font-medium bg-white ${
+                    !formData.AnnualRevenue ? 'text-gray-400' : 'text-[#1A1F36]'
+                  }`}
                 >
-                  <option value="Below ₹25 Lakhs">Below ₹25 Lakhs</option>
-                  <option value="₹25 Lakhs – ₹1 Crore">₹25 Lakhs – ₹1 Crore</option>
-                  <option value="₹1 Crore – ₹5 Crores">₹1 Crore – ₹5 Crores</option>
-                  <option value="₹5 Crores – ₹15 Crores">₹5 Crores – ₹15 Crores</option>
-                  <option value="₹15 Crores+ Enterprise">₹15 Crores+ Enterprise</option>
+                  <option value="" disabled>Select annual revenue bracket</option>
+                  <option value="Below ₹25 Lakhs" className="text-[#1A1F36]">Below ₹25 Lakhs</option>
+                  <option value="₹25 Lakhs – ₹1 Crore" className="text-[#1A1F36]">₹25 Lakhs – ₹1 Crore</option>
+                  <option value="₹1 Crore – ₹5 Crores" className="text-[#1A1F36]">₹1 Crore – ₹5 Crores</option>
+                  <option value="₹5 Crores – ₹15 Crores" className="text-[#1A1F36]">₹5 Crores – ₹15 Crores</option>
+                  <option value="₹15 Crores+ Enterprise" className="text-[#1A1F36]">₹15 Crores+ Enterprise</option>
                 </select>
               </div>
 
@@ -347,16 +383,20 @@ export default function ApplyForm() {
                   Biggest Leadership Challenge Right Now *
                 </label>
                 <select 
+                  required
                   name="Challenge"
                   value={formData.Challenge}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD0] focus:border-[#B8860B] outline-none transition-all text-sm font-medium bg-white"
+                  className={`w-full px-4 py-3 rounded-xl border border-[#E8DDD0] focus:border-[#B8860B] outline-none transition-all text-sm font-medium bg-white ${
+                    !formData.Challenge ? 'text-gray-400' : 'text-[#1A1F36]'
+                  }`}
                 >
-                  <option value="Bottleneck in every strategic decision">I am the bottleneck in every strategic decision</option>
-                  <option value="Growth has plateaued despite pushing harder">Growth has plateaued despite higher investment & effort</option>
-                  <option value="Isolated at the top with no sounding board">Isolated at the top with no peer-level sounding board</option>
-                  <option value="Chronic friction between team & operational scaling">Chronic friction between team & operational scaling</option>
-                  <option value="Second-guessing high-stakes risks & expansion">Second-guessing high-stakes risks & next expansion leap</option>
+                  <option value="" disabled>Select your biggest leadership challenge</option>
+                  <option value="Bottleneck in every strategic decision" className="text-[#1A1F36]">I am the bottleneck in every strategic decision</option>
+                  <option value="Growth has plateaued despite pushing harder" className="text-[#1A1F36]">Growth has plateaued despite higher investment &amp; effort</option>
+                  <option value="Isolated at the top with no sounding board" className="text-[#1A1F36]">Isolated at the top with no peer-level sounding board</option>
+                  <option value="Chronic friction between team & operational scaling" className="text-[#1A1F36]">Chronic friction between team &amp; operational scaling</option>
+                  <option value="Second-guessing high-stakes risks & expansion" className="text-[#1A1F36]">Second-guessing high-stakes risks &amp; next expansion leap</option>
                 </select>
               </div>
 
@@ -377,7 +417,10 @@ export default function ApplyForm() {
                   ].map((bracket) => (
                     <label 
                       key={bracket}
-                      onClick={() => setFormData(prev => ({ ...prev, InvestmentReadiness: bracket }))}
+                      onClick={() => {
+                        setFormData(prev => ({ ...prev, InvestmentReadiness: bracket }))
+                        if (formError) setFormError('')
+                      }}
                       className={`cursor-pointer p-3 rounded-xl border text-center transition-all text-xs font-bold ${
                         formData.InvestmentReadiness === bracket
                           ? 'border-[#B8860B] bg-[#F5EDD8] text-[#B8860B] shadow-sm'
@@ -388,6 +431,9 @@ export default function ApplyForm() {
                     </label>
                   ))}
                 </div>
+                {formError && (
+                  <p className="text-xs text-red-600 font-semibold mt-2">{formError}</p>
+                )}
               </div>
 
               {/* Why Now? (Open text) */}
