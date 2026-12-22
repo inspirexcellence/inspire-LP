@@ -45,7 +45,7 @@ export default function Navbar({ onApplyClick }) {
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center md:gap-5 lg:gap-7">
           {links.map((link) => (
             <a
               key={link.label}
@@ -54,7 +54,7 @@ export default function Navbar({ onApplyClick }) {
                 e.preventDefault();
                 scrollToSection(link.id);
               }}
-              className="text-[#6B6B6B] hover:text-[#B8860B] font-medium text-sm tracking-wide transition-colors duration-200"
+              className="text-[#6B6B6B] hover:text-[#B8860B] font-medium text-sm tracking-wide transition-colors duration-200 whitespace-nowrap"
             >
               {link.label}
             </a>
@@ -62,9 +62,9 @@ export default function Navbar({ onApplyClick }) {
           <a
             href="#apply"
             onClick={(e) => { e.preventDefault(); onApplyClick(); }}
-            className="ml-2 px-5 py-2.5 bg-[#B8860B] text-white text-sm font-semibold rounded-full hover:bg-[#9a7009] transition-all duration-200 shadow-sm hover:shadow-md tracking-wide"
+            className="ml-1 lg:ml-2 px-5 lg:px-6 py-2.5 bg-[#B8860B] text-white text-sm font-semibold rounded-full hover:bg-[#9a7009] transition-all duration-200 shadow-sm hover:shadow-md tracking-wide whitespace-nowrap shrink-0"
           >
-            Apply Now
+            Apply For The Intensive
           </a>
         </nav>
 
@@ -106,7 +106,7 @@ export default function Navbar({ onApplyClick }) {
             onClick={(e) => { e.preventDefault(); setMenuOpen(false); onApplyClick(); }}
             className="w-full text-center px-5 py-3 bg-[#B8860B] text-white text-sm font-semibold rounded-full hover:bg-[#9a7009] transition-all duration-200 shadow-sm mt-2"
           >
-            Apply Now
+            Apply For The Intensive
           </a>
         </div>
       </div>
